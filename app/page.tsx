@@ -22,8 +22,8 @@ const whyApex = [
         <path d="M10 14l3 3 6-6" stroke="#C12026" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
       </svg>
     ),
-    title: "Professional Hardware",
-    body: "Each rig is a $45,000+ motion platform — the same technology used by factory racing programs. Direct-drive wheels, load-cell pedals, 3-DOF motion, triple or single ultra-wide displays.",
+    title: "Factory-Grade Hardware",
+    body: "Every rig runs a direct-drive steering system delivering 20+ Nm of feedback torque, load-cell brake pedals, and a 3-DOF motion platform — the same technology spec used in professional driver development programs. Not gaming gear.",
   },
   {
     icon: (
@@ -33,8 +33,8 @@ const whyApex = [
         <path d="M20 6l4 2M24 10l-4 2" stroke="#C12026" strokeWidth="1.5" strokeLinecap="round"/>
       </svg>
     ),
-    title: "Driver Development",
-    body: "Every session is data. Onboard telemetry, lap analysis, and optional 1-on-1 coaching sessions with our instructors help you close the gap — whether you're a club racer or a karting parent.",
+    title: "Real Driver Training",
+    body: "iRacing's laser-scanned tracks are accurate to millimeters. Assetto Corsa Competizione is the official simulator of the GT World Challenge — real GT3 teams use it for driver prep. When you turn laps here, the data transfers to the actual circuit.",
   },
   {
     icon: (
@@ -46,7 +46,7 @@ const whyApex = [
       </svg>
     ),
     title: "Real Community",
-    body: "Apex is a membership-driven lounge. Members-only events, league racing nights, manufacturer demo days, and a community of Oklahoma's most serious motorsport enthusiasts.",
+    body: "Membership gives you a paddock. Club racers prepping for Hallett. Karting parents investing in their driver's development. People who talk about lap times at dinner. League nights, coaching sessions, and a community Oklahoma doesn't have anywhere else.",
   },
 ]
 
@@ -56,7 +56,7 @@ const membershipTiers = [
     price: "$55",
     unit: "/ hr",
     badge: null,
-    description: "No commitment. Book a single session and experience the rigs firsthand.",
+    description: "No commitment. Book a single session and drive the Nürburgring, Spa, or Laguna Seca on professional hardware.",
     features: [
       "1-hour simulator session",
       "Platform orientation included",
@@ -72,7 +72,7 @@ const membershipTiers = [
     price: "$150",
     unit: "/ mo",
     badge: "Most Popular",
-    description: "The core membership. Priority booking, discounted hours, and member events.",
+    description: "Less than the cost of one track day entry fee. Priority booking, discounted hours, and member league events.",
     features: [
       "4 included hours per month",
       "Priority booking window",
@@ -89,7 +89,7 @@ const membershipTiers = [
     price: "$200",
     unit: "/ mo",
     badge: null,
-    description: "Maximum seat time, coaching access, and the full Apex experience.",
+    description: "For the driver who trains seriously. Eight hours a month, coaching, telemetry — everything a club racer or karting parent needs.",
     features: [
       "8 included hours per month",
       "Earliest booking access",
@@ -106,20 +106,20 @@ const membershipTiers = [
 
 const stats = [
   { value: "8", label: "Motion Simulators" },
-  { value: "10", label: "Hours / Day" },
-  { value: "65%", label: "Avg Utilization" },
-  { value: "100", label: "Member Target" },
+  { value: "20+", label: "Nm Steering Torque" },
+  { value: "150+", label: "Laser-Scanned Tracks" },
+  { value: "$0", label: "Cost Per Crash" },
 ]
 
 const rigs = [
-  { label: "Rig 01", spec: "3-DOF Motion Platform" },
-  { label: "Rig 02", spec: "Direct-Drive — 20 Nm" },
-  { label: "Rig 03", spec: "Load-Cell Pedal Set" },
-  { label: "Rig 04", spec: "Triple 27\" Display" },
-  { label: "Rig 05", spec: "GT / Open-Wheel Config" },
-  { label: "Rig 06", spec: "Rally / Endurance Spec" },
-  { label: "Rig 07", spec: "Coaching Rig — Mirrored" },
-  { label: "Rig 08", spec: "VIP / Event Rig" },
+  { label: "Rig 01", spec: "3-DOF Electric Motion Platform" },
+  { label: "Rig 02", spec: "Direct-Drive Wheel — 20 Nm" },
+  { label: "Rig 03", spec: "Hydraulic Load-Cell Pedals" },
+  { label: "Rig 04", spec: "Triple 32\" 165Hz Displays" },
+  { label: "Rig 05", spec: "GT3 / Open-Wheel Config" },
+  { label: "Rig 06", spec: "Endurance / Rally Spec" },
+  { label: "Rig 07", spec: "Coaching Rig — Mirrored Data" },
+  { label: "Rig 08", spec: "VIP / Private Event Rig" },
 ]
 
 // ─── Page ──────────────────────────────────────────────────────────────────
@@ -168,7 +168,7 @@ export default function HomePage() {
           </h1>
 
           <p className="text-lg sm:text-xl text-white/60 max-w-2xl leading-relaxed mb-10">
-            Eight professional-grade motion simulators. The hardware, the data, the coaching. A serious space for drivers who take performance personally.
+            Eight professional-grade motion simulators. Direct-drive steering. Load-cell brakes. Laser-scanned tracks. The same technology stack that real racing teams use — available by the hour, ten minutes from Edmond.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center gap-4">
@@ -188,7 +188,7 @@ export default function HomePage() {
           </div>
 
           <div className="flex items-center gap-8 mt-14 pt-10 border-t border-white/10">
-            {["$45K Motion Rigs", "8 Platforms", "Opening 2025"].map((item) => (
+            {["iRacing · ACC · rFactor 2", "Nürburgring · Spa · Le Mans", "Edmond / North OKC"].map((item) => (
               <div key={item} className="text-xs font-medium text-white/40 uppercase tracking-wider">
                 {item}
               </div>
@@ -268,7 +268,7 @@ export default function HomePage() {
               Eight rigs. Zero compromise.
             </h2>
             <p className="text-white/50 text-base max-w-xl leading-relaxed mt-1">
-              Every platform is configured to professional specification — the same motion technology deployed by factory GT and prototype programs worldwide.
+              Every platform runs a direct-drive steering wheel, hydraulic load-cell pedals, and a motion system that replicates the forces your body would feel on track. iRacing, ACC, and rFactor 2 — the simulators that professional teams actually use for driver training.
             </p>
           </div>
 
@@ -315,7 +315,7 @@ export default function HomePage() {
 
           <div className="mt-10 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <p className="text-sm text-white/40 max-w-sm">
-              Motion platforms are updated on a rolling basis. All rigs run the latest iRacing, Assetto Corsa Competizione, and rFactor 2 builds.
+              All rigs run iRacing, Assetto Corsa Competizione, rFactor 2, and Le Mans Ultimate. Platforms updated on a rolling basis. Software libraries always current.
             </p>
             <Link href="/book">
               <Button className="h-10 px-6 text-xs font-semibold uppercase tracking-wider bg-[#C12026] hover:bg-[#9a1a1f] text-white border-0 rounded-md transition-colors whitespace-nowrap">
@@ -434,13 +434,13 @@ export default function HomePage() {
 
         <div className="relative z-10 max-w-3xl mx-auto text-center flex flex-col items-center gap-6">
           <p className="text-xs font-semibold uppercase tracking-[0.4em] text-white/70">
-            Edmond / North OKC — Opening 2025
+            Edmond / North OKC
           </p>
           <h2 className="text-4xl sm:text-5xl font-bold text-white tracking-tight">
             Ready to drive?
           </h2>
           <p className="text-base text-white/70 max-w-md leading-relaxed">
-            Secure your first session or lock in founding membership pricing before we open.
+            A single track day costs $300–$800 before you touch fuel or tires. One membership gets you in every week. The Nürburgring is ten minutes away.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 mt-2">
             <Link href="/book">
