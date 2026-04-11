@@ -164,7 +164,7 @@ export default function MembershipPage() {
       <section className="relative pt-32 pb-20 px-6 bg-[#0a0a0a] overflow-hidden">
         <div className="track-line absolute bottom-0 left-0 right-0 opacity-50" />
         <div className="max-w-4xl mx-auto flex flex-col gap-4">
-          <span className="text-xs font-semibold uppercase tracking-[0.4em] text-[#C1272D]">
+          <span className="text-xs font-semibold uppercase tracking-[0.4em] text-[#C12026]">
             Membership
           </span>
           <h1 className="text-4xl sm:text-5xl font-bold text-white tracking-tight">
@@ -185,13 +185,13 @@ export default function MembershipPage() {
                 key={tier.name}
                 className={`relative flex flex-col rounded-xl border transition-all ${
                   tier.highlight
-                    ? "border-[#C1272D]/50 bg-[#160a0b] apex-glow"
+                    ? "border-[#C12026]/50 bg-[#160a0b] apex-glow"
                     : "border-white/8 bg-[#141414]"
                 }`}
               >
                 {tier.badge && (
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                    <Badge className="bg-[#C1272D] text-white text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full border-0">
+                    <Badge className="bg-[#C12026] text-white text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full border-0">
                       {tier.badge}
                     </Badge>
                   </div>
@@ -234,8 +234,8 @@ export default function MembershipPage() {
                             className="shrink-0 mt-0.5"
                             aria-hidden="true"
                           >
-                            <circle cx="8" cy="8" r="7" stroke="#C1272D" strokeWidth="1.2"/>
-                            <path d="M5 8l2 2 4-4" stroke="#C1272D" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
+                            <circle cx="8" cy="8" r="7" stroke="#C12026" strokeWidth="1.2"/>
+                            <path d="M5 8l2 2 4-4" stroke="#C12026" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
                           </svg>
                         )}
                         <span className={val === "—" ? "text-white/25" : "text-white/65"}>
@@ -251,7 +251,7 @@ export default function MembershipPage() {
                       <Button
                         className={`w-full h-10 text-xs font-semibold uppercase tracking-wider rounded-md border-0 transition-colors ${
                           tier.highlight
-                            ? "bg-[#C1272D] hover:bg-[#9b1f24] text-white"
+                            ? "bg-[#C12026] hover:bg-[#9a1a1f] text-white"
                             : "bg-white/8 hover:bg-white/12 text-white"
                         }`}
                       >
@@ -270,7 +270,7 @@ export default function MembershipPage() {
       <section className="bg-[#0a0a0a] py-20 px-6">
         <div className="max-w-5xl mx-auto">
           <div className="mb-12 flex flex-col gap-2">
-            <span className="text-xs font-semibold uppercase tracking-[0.35em] text-[#C1272D]">
+            <span className="text-xs font-semibold uppercase tracking-[0.35em] text-[#C12026]">
               Compare
             </span>
             <h2 className="text-3xl font-bold text-white tracking-tight">Full feature breakdown.</h2>
@@ -334,7 +334,7 @@ export default function MembershipPage() {
       <section className="bg-[#111111] py-20 px-6">
         <div className="max-w-5xl mx-auto">
           <div className="mb-12 flex flex-col gap-2">
-            <span className="text-xs font-semibold uppercase tracking-[0.35em] text-[#C1272D]">
+            <span className="text-xs font-semibold uppercase tracking-[0.35em] text-[#C12026]">
               What you get
             </span>
             <h2 className="text-3xl font-bold text-white tracking-tight">
@@ -349,7 +349,7 @@ export default function MembershipPage() {
                 className="flex flex-col gap-3 p-6 rounded-xl bg-[#141414] border border-white/5 hover:border-white/10 transition-colors"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-1 h-5 bg-[#C1272D] rounded-full shrink-0" />
+                  <div className="w-1 h-5 bg-[#C12026] rounded-full shrink-0" />
                   <h3 className="text-sm font-semibold text-white">{b.heading}</h3>
                 </div>
                 <p className="text-sm text-white/50 leading-relaxed pl-4">{b.body}</p>
@@ -363,7 +363,7 @@ export default function MembershipPage() {
       <section className="bg-[#0a0a0a] py-20 px-6">
         <div className="max-w-3xl mx-auto">
           <div className="mb-12 flex flex-col gap-2">
-            <span className="text-xs font-semibold uppercase tracking-[0.35em] text-[#C1272D]">
+            <span className="text-xs font-semibold uppercase tracking-[0.35em] text-[#C12026]">
               FAQ
             </span>
             <h2 className="text-3xl font-bold text-white tracking-tight">
@@ -406,7 +406,7 @@ export default function MembershipPage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 mt-2">
             <Link href="/book?plan=standard">
-              <Button className="h-12 px-8 text-sm font-semibold uppercase tracking-wider bg-white text-[#C1272D] hover:bg-white/90 border-0 rounded-md transition-colors">
+              <Button className="h-12 px-8 text-sm font-semibold uppercase tracking-wider bg-white text-[#C12026] hover:bg-white/90 border-0 rounded-md transition-colors">
                 Join Standard — $150/mo
               </Button>
             </Link>

@@ -36,7 +36,7 @@ export function SiteFooter() {
               Professional-grade motorsport simulation. Eight motion rigs. Serious drivers only.
             </p>
             <div className="flex items-center gap-2 mt-1">
-              <span className="inline-block w-2 h-2 rounded-full bg-[#C1272D] animate-pulse" />
+              <span className="inline-block w-2 h-2 rounded-full bg-[#C12026] animate-pulse" />
               <span className="text-xs text-white/40 uppercase tracking-widest">Opening Soon</span>
             </div>
           </div>
@@ -75,7 +75,7 @@ export function SiteFooter() {
             <div className="mt-2">
               <Link
                 href="/book"
-                className="inline-flex items-center gap-2 text-sm font-medium text-[#C1272D] hover:text-[#e03038] transition-colors"
+                className="inline-flex items-center gap-2 text-sm font-medium text-[#C12026] hover:text-[#d1222a] transition-colors"
               >
                 Reserve your spot
                 <svg

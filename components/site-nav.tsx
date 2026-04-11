@@ -61,7 +61,7 @@ export function SiteNav() {
           <div className="flex items-center gap-4">
             <Link href="/book">
               <Button
-                className="hidden sm:inline-flex h-9 px-5 text-sm font-semibold uppercase tracking-wider bg-[#C1272D] hover:bg-[#9b1f24] text-white border-0 rounded-md transition-colors"
+                className="hidden sm:inline-flex h-9 px-5 text-sm font-semibold uppercase tracking-wider bg-[#C12026] hover:bg-[#9a1a1f] text-white border-0 rounded-md transition-colors"
               >
                 Book a Rig
               </Button>
@@ -100,7 +100,7 @@ export function SiteNav() {
             </Link>
           ))}
           <Link href="/book" className="mt-3">
-            <Button className="w-full h-10 text-sm font-semibold uppercase tracking-wider bg-[#C1272D] hover:bg-[#9b1f24] text-white border-0 rounded-md">
+            <Button className="w-full h-10 text-sm font-semibold uppercase tracking-wider bg-[#C12026] hover:bg-[#9a1a1f] text-white border-0 rounded-md">
               Book a Rig
             </Button>
           </Link>

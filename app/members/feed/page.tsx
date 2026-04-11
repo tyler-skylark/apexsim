@@ -56,7 +56,7 @@ function PostCard({ post }: { post: FeedPost }) {
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href={`/members/profile/${username}`}
-              className="text-white font-semibold text-sm hover:text-[#C1272D] transition-colors"
+              className="text-white font-semibold text-sm hover:text-[#C12026] transition-colors"
             >
               {post.memberName}
             </Link>
@@ -75,10 +75,10 @@ function PostCard({ post }: { post: FeedPost }) {
 
       {/* Lap record chip */}
       {post.type === 'lap_record' && post.lapTime && post.track && post.car && (
-        <div className="flex items-center gap-3 bg-[#C1272D]/8 border border-[#C1272D]/20 rounded-lg px-4 py-3">
-          <Timer className="w-4 h-4 text-[#C1272D] shrink-0" />
+        <div className="flex items-center gap-3 bg-[#C12026]/8 border border-[#C12026]/20 rounded-lg px-4 py-3">
+          <Timer className="w-4 h-4 text-[#C12026] shrink-0" />
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-            <span className="text-[#C1272D] font-mono font-bold tracking-wide">
+            <span className="text-[#C12026] font-mono font-bold tracking-wide">
               {post.lapTime}
             </span>
             <span className="text-zinc-400 text-xs">
@@ -93,7 +93,7 @@ function PostCard({ post }: { post: FeedPost }) {
 
       {/* Footer */}
       <div className="flex items-center gap-5 pt-1 border-t border-[#1a1a1a]">
-        <button className="flex items-center gap-1.5 text-zinc-500 hover:text-[#C1272D] transition-colors text-xs font-medium">
+        <button className="flex items-center gap-1.5 text-zinc-500 hover:text-[#C12026] transition-colors text-xs font-medium">
           <Heart className="w-4 h-4" />
           <span>{post.likes}</span>
         </button>
@@ -125,19 +125,19 @@ export default function FeedPage() {
           {/* Post composer */}
           <div className="bg-[#111111] border border-[#1f1f1f] rounded-xl p-4 flex flex-col gap-3">
             <div className="flex items-start gap-3">
-              <div className="w-9 h-9 rounded-full bg-[#C1272D]/20 flex items-center justify-center text-[#C1272D] text-xs font-bold shrink-0 mt-0.5">
+              <div className="w-9 h-9 rounded-full bg-[#C12026]/20 flex items-center justify-center text-[#C12026] text-xs font-bold shrink-0 mt-0.5">
                 JH
               </div>
               <textarea
                 placeholder="Share a lap, session, or thought with the community..."
-                className="flex-1 bg-[#1a1a1a] border border-[#242424] rounded-lg px-3 py-2.5 text-sm text-zinc-200 placeholder-zinc-600 resize-none focus:outline-none focus:border-[#C1272D]/50 focus:ring-1 focus:ring-[#C1272D]/30 transition-colors min-h-[72px]"
+                className="flex-1 bg-[#1a1a1a] border border-[#242424] rounded-lg px-3 py-2.5 text-sm text-zinc-200 placeholder-zinc-600 resize-none focus:outline-none focus:border-[#C12026]/50 focus:ring-1 focus:ring-[#C12026]/30 transition-colors min-h-[72px]"
                 rows={3}
               />
             </div>
             <div className="flex justify-end">
               <Button
                 size="sm"
-                className="bg-[#C1272D] hover:bg-[#9b1f24] text-white border-0 flex items-center gap-1.5 text-xs font-semibold px-4"
+                className="bg-[#C12026] hover:bg-[#9a1a1f] text-white border-0 flex items-center gap-1.5 text-xs font-semibold px-4"
               >
                 <Send className="w-3.5 h-3.5" />
                 Post
@@ -147,9 +147,21 @@ export default function FeedPage() {
 
           {/* Feed posts */}
           <div className="flex flex-col gap-4">
-            {FEED_POSTS.map((post) => (
-              <PostCard key={post.id} post={post} />
-            ))}
+            {FEED_POSTS.length > 0 ? (
+              FEED_POSTS.map((post) => (
+                <PostCard key={post.id} post={post} />
+              ))
+            ) : (
+              <div className="flex flex-col items-center justify-center py-20 text-center">
+                <div className="w-14 h-14 rounded-full border border-white/10 flex items-center justify-center mb-4">
+                  <span className="text-2xl">🏎</span>
+                </div>
+                <p className="text-white/60 font-medium mb-1">No posts yet</p>
+                <p className="text-sm text-zinc-600 max-w-xs">
+                  Be the first to share a lap time, session recap, or callout.
+                </p>
+              </div>
+            )}
           </div>
         </div>
 
@@ -158,7 +170,7 @@ export default function FeedPage() {
           <Card className="bg-[#111111] border-[#1f1f1f] ring-0 gap-0">
             <CardHeader className="px-4 py-3 border-b border-[#1f1f1f]">
               <div className="flex items-center gap-2">
-                <span className="w-1 h-4 rounded-full bg-[#C1272D] shrink-0" />
+                <span className="w-1 h-4 rounded-full bg-[#C12026] shrink-0" />
                 <h2 className="text-white text-sm font-semibold">Top Drivers</h2>
               </div>
             </CardHeader>
@@ -198,7 +210,7 @@ export default function FeedPage() {
               <div className="mt-4 pt-3 border-t border-[#1a1a1a]">
                 <Link
                   href="/members/leaderboard"
-                  className="text-[#C1272D] text-xs font-medium hover:text-[#e03030] transition-colors"
+                  className="text-[#C12026] text-xs font-medium hover:text-[#e03030] transition-colors"
                 >
                   View full leaderboard →
                 </Link>

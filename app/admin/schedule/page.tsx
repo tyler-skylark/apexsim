@@ -109,7 +109,7 @@ export default function SchedulePage() {
         </div>
         <div className="flex items-center gap-4 text-xs text-white/50">
           <span className="flex items-center gap-1.5">
-            <span className="w-3 h-3 inline-block" style={{ backgroundColor: '#C1272D' }} />
+            <span className="w-3 h-3 inline-block" style={{ backgroundColor: '#C12026' }} />
             Booked
           </span>
           <span className="flex items-center gap-1.5">
@@ -134,7 +134,7 @@ export default function SchedulePage() {
               onClick={() => setSelectedDay(day)}
               className="flex flex-col items-center px-5 py-3 text-xs transition-colors border-r border-white/10 last:border-r-0 min-w-[72px]"
               style={{
-                backgroundColor: isActive ? '#C1272D' : '#0d0d0d',
+                backgroundColor: isActive ? '#C12026' : '#0d0d0d',
                 color: isActive ? 'white' : 'rgba(255,255,255,0.4)',
               }}
             >
@@ -202,7 +202,7 @@ export default function SchedulePage() {
                   <span className="text-xs font-bold text-white">Rig {rig}</span>
                   <span
                     className="text-[10px] tabular-nums mt-0.5"
-                    style={{ color: rigUtil >= 70 ? '#C1272D' : 'rgba(255,255,255,0.3)' }}
+                    style={{ color: rigUtil >= 70 ? '#C12026' : 'rgba(255,255,255,0.3)' }}
                   >
                     {rigUtil}%
                   </span>
@@ -217,7 +217,7 @@ export default function SchedulePage() {
                   let cellBg: string
                   let cellBorder: string
                   if (cell.status === 'booked') {
-                    cellBg = isHovered ? '#9b1e23' : '#C1272D'
+                    cellBg = isHovered ? '#9b1e23' : '#C12026'
                     cellBorder = '#8b1a1f'
                   } else if (cell.status === 'available') {
                     cellBg = isHovered ? '#166534' : '#14532d'
@@ -287,7 +287,7 @@ export default function SchedulePage() {
           style={{ backgroundColor: '#0d0d0d' }}
         >
           <div className="text-xs text-white/40 uppercase tracking-wider mb-1">Est. Revenue</div>
-          <div className="text-xl font-bold" style={{ color: '#C1272D' }}>
+          <div className="text-xl font-bold" style={{ color: '#C12026' }}>
             ${(stats.booked * 55).toLocaleString()}
           </div>
           <div className="text-xs text-white/30 mt-0.5">at $55/hr blended</div>
@@ -330,7 +330,7 @@ export default function SchedulePage() {
                     className="w-full transition-all"
                     style={{
                       height: `${s.pct}%`,
-                      backgroundColor: isActive ? '#C1272D' : '#C1272D50',
+                      backgroundColor: isActive ? '#C12026' : '#C1202650',
                       minHeight: '3px',
                     }}
                   />
@@ -349,7 +349,7 @@ export default function SchedulePage() {
           <span>Week avg: {overallUtil}%</span>
           <span>
             Target: 65% ·{' '}
-            <span style={{ color: overallUtil >= 65 ? '#22c55e' : '#C1272D' }}>
+            <span style={{ color: overallUtil >= 65 ? '#22c55e' : '#C12026' }}>
               {overallUtil >= 65 ? 'On track' : 'Below target'}
             </span>
           </span>

@@ -15,32 +15,23 @@ const MAX_REV = Math.max(...MONTHLY_REVENUE.map((m) => m.value))
 type RigStatus = 'available' | 'in-use' | 'maintenance'
 
 const RIGS: { id: number; status: RigStatus; member?: string }[] = [
-  { id: 1, status: 'in-use', member: 'Sophie Laurent' },
-  { id: 2, status: 'in-use', member: 'Jake Harmon' },
+  { id: 1, status: 'available' },
+  { id: 2, status: 'available' },
   { id: 3, status: 'available' },
-  { id: 4, status: 'in-use', member: 'Chris Nakamura' },
-  { id: 5, status: 'in-use', member: 'Natalie Shen' },
-  { id: 6, status: 'maintenance' },
-  { id: 7, status: 'in-use', member: 'Brett Sullivan' },
-  { id: 8, status: 'in-use', member: 'Marcus Webb' },
+  { id: 4, status: 'available' },
+  { id: 5, status: 'available' },
+  { id: 6, status: 'available' },
+  { id: 7, status: 'available' },
+  { id: 8, status: 'maintenance' },
 ]
 
-const TODAY_BOOKINGS = [
-  { time: '10:00', duration: '1h', rig: 2, member: 'Jake Harmon', status: 'completed' },
-  { time: '11:00', duration: '2h', rig: 5, member: 'Natalie Shen', status: 'completed' },
-  { time: '12:00', duration: '1h', rig: 1, member: 'Devon Park', status: 'completed' },
-  { time: '13:00', duration: '1h', rig: 3, member: 'Ryan Okafor', status: 'completed' },
-  { time: '14:00', duration: '2h', rig: 4, member: 'Chris Nakamura', status: 'active' },
-  { time: '14:00', duration: '1h', rig: 7, member: 'Brett Sullivan', status: 'active' },
-  { time: '15:30', duration: '1h', rig: 8, member: 'Marcus Webb', status: 'upcoming' },
-  { time: '16:00', duration: '2h', rig: 1, member: 'Sophie Laurent', status: 'upcoming' },
-]
+const TODAY_BOOKINGS: { time: string; duration: string; rig: number; member: string; status: string }[] = []
 
 const RECENT_MEMBERS = SEED_MEMBERS.slice(-4).reverse()
 
 const RIG_STATUS_CONFIG: Record<RigStatus, { label: string; dot: string; text: string }> = {
   'available': { label: 'Available', dot: '#22c55e', text: 'text-green-400' },
-  'in-use': { label: 'In Use', dot: '#C1272D', text: 'text-red-400' },
+  'in-use': { label: 'In Use', dot: '#C12026', text: 'text-red-400' },
   'maintenance': { label: 'Maintenance', dot: '#f59e0b', text: 'text-amber-400' },
 }
 
@@ -74,8 +65,8 @@ export default function AdminDashboard() {
             </CardTitle>
           </CardHeader>
           <CardContent className="pt-2">
-            <div className="text-2xl font-bold text-white">$3,740</div>
-            <div className="text-xs text-white/30 mt-1">6 sessions · 8.3 hrs billed</div>
+            <div className="text-2xl font-bold text-white">$0</div>
+            <div className="text-xs text-white/30 mt-1">No sessions today</div>
           </CardContent>
         </Card>
 
@@ -87,9 +78,9 @@ export default function AdminDashboard() {
           </CardHeader>
           <CardContent className="pt-2">
             <div className="text-2xl font-bold text-white">
-              6<span className="text-white/30 font-normal">/8</span>
+              0<span className="text-white/30 font-normal">/8</span>
             </div>
-            <div className="text-xs text-white/30 mt-1">1 maintenance · 1 available</div>
+            <div className="text-xs text-white/30 mt-1">1 maintenance · 7 available</div>
           </CardContent>
         </Card>
 
@@ -101,7 +92,7 @@ export default function AdminDashboard() {
           </CardHeader>
           <CardContent className="pt-2">
             <div className="text-2xl font-bold text-white">{activeMembers}</div>
-            <div className="text-xs text-white/30 mt-1">5 Elite · 8 Pro · 7 Standard</div>
+            <div className="text-xs text-white/30 mt-1">No members yet</div>
           </CardContent>
         </Card>
 
@@ -144,7 +135,7 @@ export default function AdminDashboard() {
                         className="w-full transition-all"
                         style={{
                           height: `${pct}%`,
-                          backgroundColor: isCurrentMonth ? '#C1272D' : '#C1272D60',
+                          backgroundColor: isCurrentMonth ? '#C12026' : '#C1202660',
                           minHeight: '4px',
                         }}
                       />
@@ -220,11 +211,11 @@ export default function AdminDashboard() {
         <Card className="col-span-3 bg-[#0d0d0d] border-white/5 rounded-lg ring-0">
           <CardHeader>
             <CardTitle className="text-sm font-semibold text-white">Today&apos;s Bookings</CardTitle>
-            <div className="text-xs text-white/30">8 sessions scheduled</div>
+            <div className="text-xs text-white/30">No bookings yet</div>
           </CardHeader>
           <CardContent>
             <div className="space-y-1">
-              {TODAY_BOOKINGS.map((booking, i) => {
+              {TODAY_BOOKINGS.length > 0 ? TODAY_BOOKINGS.map((booking, i) => {
                 const cfg = BOOKING_STATUS_CONFIG[booking.status as keyof typeof BOOKING_STATUS_CONFIG]
                 return (
                   <div
@@ -232,7 +223,7 @@ export default function AdminDashboard() {
                     className="grid grid-cols-[64px_1fr_60px_64px] items-center gap-3 px-3 py-2 rounded"
                     style={{
                       backgroundColor:
-                        booking.status === 'active' ? '#C1272D10' : '#11111180',
+                        booking.status === 'active' ? '#C1202610' : '#11111180',
                     }}
                   >
                     <span className="text-xs font-mono text-white/60">{booking.time}</span>
@@ -243,7 +234,11 @@ export default function AdminDashboard() {
                     </span>
                   </div>
                 )
-              })}
+              }) : (
+                <div className="py-6 text-center text-zinc-600 text-sm">
+                  No bookings scheduled for today.
+                </div>
+              )}
             </div>
           </CardContent>
         </Card>
@@ -256,11 +251,11 @@ export default function AdminDashboard() {
           </CardHeader>
           <CardContent>
             <div className="space-y-3">
-              {RECENT_MEMBERS.map((member) => (
+              {RECENT_MEMBERS.length > 0 ? RECENT_MEMBERS.map((member) => (
                 <div key={member.id} className="flex items-center gap-3">
                   <div
                     className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0"
-                    style={{ backgroundColor: '#C1272D30', color: '#C1272D' }}
+                    style={{ backgroundColor: '#C1202630', color: '#C12026' }}
                   >
                     {member.name.split(' ').map((n) => n[0]).join('')}
                   </div>
@@ -276,7 +271,7 @@ export default function AdminDashboard() {
                     className="text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wide shrink-0"
                     style={
                       member.tier === 'elite'
-                        ? { backgroundColor: '#C1272D20', color: '#C1272D' }
+                        ? { backgroundColor: '#C1202620', color: '#C12026' }
                         : member.tier === 'pro'
                         ? { backgroundColor: '#1e3a5f', color: '#60a5fa' }
                         : { backgroundColor: '#1f1f1f', color: '#9ca3af' }
@@ -285,13 +280,17 @@ export default function AdminDashboard() {
                     {TIER_LABELS[member.tier]}
                   </span>
                 </div>
-              ))}
+              )) : (
+                <div className="py-4 text-center text-zinc-600 text-sm">
+                  No members yet.
+                </div>
+              )}
             </div>
             <div className="mt-4 pt-3 border-t border-white/5">
               <a
                 href="/admin/members"
                 className="text-xs font-medium transition-colors"
-                style={{ color: '#C1272D' }}
+                style={{ color: '#C12026' }}
               >
                 View all members →
               </a>

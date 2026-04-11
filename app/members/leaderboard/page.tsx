@@ -44,7 +44,7 @@ const ALL_CARS = Array.from(new Set(LEADERBOARD_DATA.map((e) => e.car))).sort()
 // ─── rank styling ─────────────────────────────────────────────────────────────
 
 const RANK_STYLES: Record<number, { label: string; color: string; bg: string; ring: string }> = {
-  1: { label: 'P1', color: 'text-[#C1272D]', bg: 'bg-[#C1272D]/10', ring: 'ring-[#C1272D]/40' },
+  1: { label: 'P1', color: 'text-[#C12026]', bg: 'bg-[#C12026]/10', ring: 'ring-[#C12026]/40' },
   2: { label: 'P2', color: 'text-[#C0C0C0]', bg: 'bg-white/5', ring: 'ring-white/20' },
   3: { label: 'P3', color: 'text-[#CD7F32]', bg: 'bg-[#CD7F32]/10', ring: 'ring-[#CD7F32]/30' },
 }
@@ -82,7 +82,7 @@ function PodiumCard({ entry, position }: { entry: LeaderboardEntry; position: 1 
     <div className={`flex flex-col items-center ${podiumHeight}`}>
       <div
         className={`relative w-full rounded-xl border ring-1 ${rs.ring} ${rs.bg} border-white/10 p-5 flex flex-col items-center gap-3 ${
-          isFirst ? 'border-[#C1272D]/30' : ''
+          isFirst ? 'border-[#C12026]/30' : ''
         }`}
       >
         {/* Position badge */}
@@ -271,7 +271,8 @@ export default function LeaderboardPage() {
   }, [trackFilter, carFilter, tierFilter])
 
   const podiumEntries = LEADERBOARD_DATA.slice(0, 3)
-  const [p1, p2, p3] = podiumEntries as [LeaderboardEntry, LeaderboardEntry, LeaderboardEntry]
+  const [p1, p2, p3] = podiumEntries
+  const hasPodium = podiumEntries.length >= 3
 
   const isFiltered = trackFilter !== 'all' || carFilter !== 'all' || tierFilter !== 'all'
 
@@ -286,8 +287,8 @@ export default function LeaderboardPage() {
               <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
                 Leaderboard
               </h1>
-              <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#C1272D]/10 border border-[#C1272D]/20 text-[#C1272D] text-xs font-mono font-semibold">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#C1272D] animate-pulse" />
+              <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#C12026]/10 border border-[#C12026]/20 text-[#C12026] text-xs font-mono font-semibold">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C12026] animate-pulse" />
                 LIVE
               </span>
             </div>
@@ -299,24 +300,26 @@ export default function LeaderboardPage() {
           {/* API badge */}
           <div className="shrink-0">
             <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/10 text-zinc-400 text-xs font-mono">
-              <span className="text-[#C1272D] font-semibold">GET</span>
+              <span className="text-[#C12026] font-semibold">GET</span>
               /api/leaderboard
             </span>
           </div>
         </div>
 
-        {/* ── Podium (always shows global top 3) ───────────────────────────── */}
-        <div className="mb-10">
-          <p className="text-zinc-600 text-xs font-semibold uppercase tracking-widest mb-6">
-            Overall Podium
-          </p>
-          <div className="grid grid-cols-3 gap-3 sm:gap-4 items-end max-w-2xl mx-auto">
-            {/* P2 left, P1 center elevated, P3 right */}
-            <PodiumCard entry={p2} position={2} />
-            <PodiumCard entry={p1} position={1} />
-            <PodiumCard entry={p3} position={3} />
+        {/* ── Podium (only shown when 3+ entries exist) ────────────────────── */}
+        {hasPodium && (
+          <div className="mb-10">
+            <p className="text-zinc-600 text-xs font-semibold uppercase tracking-widest mb-6">
+              Overall Podium
+            </p>
+            <div className="grid grid-cols-3 gap-3 sm:gap-4 items-end max-w-2xl mx-auto">
+              {/* P2 left, P1 center elevated, P3 right */}
+              <PodiumCard entry={p2} position={2} />
+              <PodiumCard entry={p1} position={1} />
+              <PodiumCard entry={p3} position={3} />
+            </div>
           </div>
-        </div>
+        )}
 
         {/* ── Filters ──────────────────────────────────────────────────────── */}
         <div className="flex flex-wrap gap-3 mb-6 p-4 rounded-xl bg-zinc-900/60 border border-white/5">
@@ -454,19 +457,33 @@ export default function LeaderboardPage() {
             </div>
           </>
         ) : (
-          <div className="flex flex-col items-center justify-center py-20 text-zinc-600">
-            <p className="text-4xl mb-3">—</p>
-            <p className="text-sm">No drivers match the current filters.</p>
-            <button
-              onClick={() => {
-                setTrackFilter('all')
-                setCarFilter('all')
-                setTierFilter('all')
-              }}
-              className="mt-3 text-xs text-[#C1272D] hover:underline"
-            >
-              Clear all filters
-            </button>
+          <div className="flex flex-col items-center justify-center py-24 text-zinc-600">
+            {LEADERBOARD_DATA.length === 0 ? (
+              <>
+                <div className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center mb-4">
+                  <span className="text-xl">🏁</span>
+                </div>
+                <p className="text-white/60 font-medium mb-1">No lap times yet</p>
+                <p className="text-sm text-zinc-600 text-center max-w-xs">
+                  Leaderboard rankings will appear once members log their first sessions.
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="text-4xl mb-3">—</p>
+                <p className="text-sm">No drivers match the current filters.</p>
+                <button
+                  onClick={() => {
+                    setTrackFilter('all')
+                    setCarFilter('all')
+                    setTierFilter('all')
+                  }}
+                  className="mt-3 text-xs text-[#C12026] hover:underline"
+                >
+                  Clear all filters
+                </button>
+              </>
+            )}
           </div>
         )}
 
@@ -477,11 +494,11 @@ export default function LeaderboardPage() {
           </p>
           <div className="flex items-center gap-4 text-xs font-mono">
             <span className="flex items-center gap-1.5 text-zinc-600">
-              <span className="text-[#C1272D] font-semibold">GET</span>
+              <span className="text-[#C12026] font-semibold">GET</span>
               /api/leaderboard
             </span>
             <span className="flex items-center gap-1.5 text-zinc-600">
-              <span className="text-[#C1272D] font-semibold">GET</span>
+              <span className="text-[#C12026] font-semibold">GET</span>
               /api/leaderboard/[id]
             </span>
           </div>

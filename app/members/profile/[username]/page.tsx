@@ -56,8 +56,8 @@ function MiniPostCard({ post }: { post: FeedPost }) {
       <p className="text-zinc-200 text-sm leading-relaxed">{post.content}</p>
       {post.type === 'lap_record' && post.lapTime && post.track && (
         <div className="flex items-center gap-2 text-xs">
-          <Timer className="w-3.5 h-3.5 text-[#C1272D]" />
-          <span className="text-[#C1272D] font-mono font-bold">{post.lapTime}</span>
+          <Timer className="w-3.5 h-3.5 text-[#C12026]" />
+          <span className="text-[#C12026] font-mono font-bold">{post.lapTime}</span>
           <span className="text-zinc-500">{post.track}</span>
         </div>
       )}
@@ -118,7 +118,7 @@ export default async function ProfilePage({
       {/* Profile header */}
       <Card className="bg-[#111111] border-[#1f1f1f] ring-0 overflow-visible gap-0">
         {/* Red accent bar */}
-        <div className="h-1 w-full bg-gradient-to-r from-[#C1272D] via-[#C1272D]/60 to-transparent rounded-t-xl" />
+        <div className="h-1 w-full bg-gradient-to-r from-[#C12026] via-[#C12026]/60 to-transparent rounded-t-xl" />
 
         <CardContent className="px-6 py-6">
           <div className="flex flex-col sm:flex-row gap-5 items-start">
@@ -188,7 +188,7 @@ export default async function ProfilePage({
           <StatCard
             label="Best Lap"
             value={member.fastestLap}
-            icon={<Timer className="w-3.5 h-3.5 text-[#C1272D]" />}
+            icon={<Timer className="w-3.5 h-3.5 text-[#C12026]" />}
           />
         </div>
       </div>
@@ -198,8 +198,8 @@ export default async function ProfilePage({
         <h2 className="text-white text-base font-semibold mb-3">Preferences</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="bg-[#111111] border border-[#1f1f1f] rounded-xl px-5 py-4 flex items-center gap-4">
-            <div className="w-9 h-9 rounded-lg bg-[#C1272D]/10 flex items-center justify-center shrink-0">
-              <Flag className="w-4 h-4 text-[#C1272D]" />
+            <div className="w-9 h-9 rounded-lg bg-[#C12026]/10 flex items-center justify-center shrink-0">
+              <Flag className="w-4 h-4 text-[#C12026]" />
             </div>
             <div>
               <p className="text-zinc-500 text-xs uppercase tracking-wider mb-0.5">Favorite Track</p>
@@ -207,8 +207,8 @@ export default async function ProfilePage({
             </div>
           </div>
           <div className="bg-[#111111] border border-[#1f1f1f] rounded-xl px-5 py-4 flex items-center gap-4">
-            <div className="w-9 h-9 rounded-lg bg-[#C1272D]/10 flex items-center justify-center shrink-0">
-              <Car className="w-4 h-4 text-[#C1272D]" />
+            <div className="w-9 h-9 rounded-lg bg-[#C12026]/10 flex items-center justify-center shrink-0">
+              <Car className="w-4 h-4 text-[#C12026]" />
             </div>
             <div>
               <p className="text-zinc-500 text-xs uppercase tracking-wider mb-0.5">Car of Choice</p>

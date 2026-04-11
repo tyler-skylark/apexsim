@@ -10,7 +10,7 @@ const navItems = [
   { label: 'Feed', href: '/members/feed', icon: LayoutDashboard },
   { label: 'Leaderboard', href: '/members/leaderboard', icon: Trophy },
   { label: 'Book a Rig', href: '/members/book', icon: CalendarCheck },
-  { label: 'My Profile', href: '/members/profile/harmon_rx', icon: User },
+  { label: 'My Profile', href: '/members/profile', icon: User },
 ]
 
 export function MemberNav() {
@@ -23,7 +23,7 @@ export function MemberNav() {
       <aside className="hidden md:flex flex-col w-56 shrink-0 bg-[#0a0a0a] border-r border-[#1f1f1f] min-h-screen sticky top-0">
         {/* Logo */}
         <div className="flex items-center gap-2.5 px-5 py-5 border-b border-[#1f1f1f]">
-          <div className="flex items-center justify-center w-7 h-7 rounded bg-[#C1272D]">
+          <div className="flex items-center justify-center w-7 h-7 rounded bg-[#C12026]">
             <Flag className="w-4 h-4 text-white" />
           </div>
           <span className="text-white font-semibold tracking-wide text-sm">
@@ -42,7 +42,7 @@ export function MemberNav() {
                 className={cn(
                   'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors',
                   active
-                    ? 'bg-[#C1272D]/10 text-[#C1272D]'
+                    ? 'bg-[#C12026]/10 text-[#C12026]'
                     : 'text-zinc-400 hover:text-white hover:bg-white/5'
                 )}
               >
@@ -53,15 +53,15 @@ export function MemberNav() {
           })}
         </nav>
 
-        {/* User info */}
+        {/* User info — populated after auth */}
         <div className="px-5 py-4 border-t border-[#1f1f1f]">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-full bg-[#C1272D]/20 flex items-center justify-center text-[#C1272D] text-xs font-bold shrink-0">
-              JH
+            <div className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-zinc-500 text-xs font-bold shrink-0">
+              <User className="w-4 h-4" />
             </div>
             <div className="min-w-0">
-              <p className="text-white text-xs font-medium truncate">Jake Harmon</p>
-              <p className="text-zinc-500 text-xs truncate">@harmon_rx · Elite</p>
+              <p className="text-zinc-400 text-xs font-medium truncate">Sign in to continue</p>
+              <p className="text-zinc-600 text-xs truncate">Member access</p>
             </div>
           </div>
         </div>
@@ -70,7 +70,7 @@ export function MemberNav() {
       {/* Mobile top bar */}
       <header className="md:hidden flex items-center justify-between px-4 py-3 bg-[#0a0a0a] border-b border-[#1f1f1f] sticky top-0 z-40">
         <div className="flex items-center gap-2">
-          <div className="flex items-center justify-center w-6 h-6 rounded bg-[#C1272D]">
+          <div className="flex items-center justify-center w-6 h-6 rounded bg-[#C12026]">
             <Flag className="w-3.5 h-3.5 text-white" />
           </div>
           <span className="text-white font-semibold text-sm tracking-wide">Apex Sim</span>
@@ -101,7 +101,7 @@ export function MemberNav() {
                   className={cn(
                     'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors',
                     active
-                      ? 'bg-[#C1272D]/10 text-[#C1272D]'
+                      ? 'bg-[#C12026]/10 text-[#C12026]'
                       : 'text-zinc-400 hover:text-white hover:bg-white/5'
                   )}
                 >

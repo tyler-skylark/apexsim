@@ -18,8 +18,8 @@ const whyApex = [
   {
     icon: (
       <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-        <path d="M14 2L4 7v7c0 6.075 4.25 11.745 10 13.065C19.75 25.745 24 20.075 24 14V7L14 2z" stroke="#C1272D" strokeWidth="1.5" strokeLinejoin="round"/>
-        <path d="M10 14l3 3 6-6" stroke="#C1272D" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+        <path d="M14 2L4 7v7c0 6.075 4.25 11.745 10 13.065C19.75 25.745 24 20.075 24 14V7L14 2z" stroke="#C12026" strokeWidth="1.5" strokeLinejoin="round"/>
+        <path d="M10 14l3 3 6-6" stroke="#C12026" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
       </svg>
     ),
     title: "Professional Hardware",
@@ -28,9 +28,9 @@ const whyApex = [
   {
     icon: (
       <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-        <circle cx="14" cy="10" r="4" stroke="#C1272D" strokeWidth="1.5"/>
-        <path d="M6 24c0-4.418 3.582-8 8-8s8 3.582 8 8" stroke="#C1272D" strokeWidth="1.5" strokeLinecap="round"/>
-        <path d="M20 6l4 2M24 10l-4 2" stroke="#C1272D" strokeWidth="1.5" strokeLinecap="round"/>
+        <circle cx="14" cy="10" r="4" stroke="#C12026" strokeWidth="1.5"/>
+        <path d="M6 24c0-4.418 3.582-8 8-8s8 3.582 8 8" stroke="#C12026" strokeWidth="1.5" strokeLinecap="round"/>
+        <path d="M20 6l4 2M24 10l-4 2" stroke="#C12026" strokeWidth="1.5" strokeLinecap="round"/>
       </svg>
     ),
     title: "Driver Development",
@@ -39,10 +39,10 @@ const whyApex = [
   {
     icon: (
       <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-        <path d="M4 20c0-3.314 4.477-6 10-6s10 2.686 10 6" stroke="#C1272D" strokeWidth="1.5" strokeLinecap="round"/>
-        <circle cx="14" cy="10" r="4" stroke="#C1272D" strokeWidth="1.5"/>
-        <circle cx="6" cy="12" r="2.5" stroke="#C1272D" strokeWidth="1.3"/>
-        <circle cx="22" cy="12" r="2.5" stroke="#C1272D" strokeWidth="1.3"/>
+        <path d="M4 20c0-3.314 4.477-6 10-6s10 2.686 10 6" stroke="#C12026" strokeWidth="1.5" strokeLinecap="round"/>
+        <circle cx="14" cy="10" r="4" stroke="#C12026" strokeWidth="1.5"/>
+        <circle cx="6" cy="12" r="2.5" stroke="#C12026" strokeWidth="1.3"/>
+        <circle cx="22" cy="12" r="2.5" stroke="#C12026" strokeWidth="1.3"/>
       </svg>
     ),
     title: "Real Community",
@@ -142,8 +142,8 @@ export default function HomePage() {
         />
 
         {/* Red vertical line accents */}
-        <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-[#C1272D]/40 to-transparent" />
-        <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-[#C1272D]/40 to-transparent" />
+        <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-[#C12026]/40 to-transparent" />
+        <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-[#C12026]/40 to-transparent" />
 
         {/* Bottom track line */}
         <div className="track-line absolute bottom-0 left-0 right-0 opacity-60" />
@@ -158,13 +158,13 @@ export default function HomePage() {
             priority
           />
 
-          <p className="text-xs font-semibold uppercase tracking-[0.4em] text-[#C1272D] mb-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.4em] text-[#C12026] mb-6">
             Edmond / North OKC
           </p>
 
           <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-none mb-6">
             This is not a<br />
-            <span className="text-[#C1272D]">gaming lounge.</span>
+            <span className="text-[#C12026]">gaming lounge.</span>
           </h1>
 
           <p className="text-lg sm:text-xl text-white/60 max-w-2xl leading-relaxed mb-10">
@@ -173,7 +173,7 @@ export default function HomePage() {
 
           <div className="flex flex-col sm:flex-row items-center gap-4">
             <Link href="/book">
-              <Button className="h-12 px-8 text-sm font-semibold uppercase tracking-wider bg-[#C1272D] hover:bg-[#9b1f24] text-white border-0 rounded-md transition-colors apex-glow">
+              <Button className="h-12 px-8 text-sm font-semibold uppercase tracking-wider bg-[#C12026] hover:bg-[#9a1a1f] text-white border-0 rounded-md transition-colors apex-glow">
                 Book a Session
               </Button>
             </Link>
@@ -207,7 +207,7 @@ export default function HomePage() {
       <section className="bg-[#111111] py-24 px-6">
         <div className="max-w-6xl mx-auto">
           <div className="mb-14 flex flex-col items-start gap-3">
-            <span className="text-xs font-semibold uppercase tracking-[0.35em] text-[#C1272D]">
+            <span className="text-xs font-semibold uppercase tracking-[0.35em] text-[#C12026]">
               Why Apex
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
@@ -219,7 +219,7 @@ export default function HomePage() {
             {whyApex.map((item) => (
               <Card
                 key={item.title}
-                className="bg-[#161616] border-0 ring-1 ring-white/5 hover:ring-[#C1272D]/30 transition-all hover:apex-glow-sm p-2"
+                className="bg-[#161616] border-0 ring-1 ring-white/5 hover:ring-[#C12026]/30 transition-all hover:apex-glow-sm p-2"
               >
                 <CardHeader>
                   <div className="mb-4">{item.icon}</div>
@@ -245,7 +245,7 @@ export default function HomePage() {
                 key={stat.label}
                 className="flex flex-col items-center text-center gap-2 md:px-8"
               >
-                <span className="text-4xl sm:text-5xl font-bold text-[#C1272D] tracking-tight tabular-nums">
+                <span className="text-4xl sm:text-5xl font-bold text-[#C12026] tracking-tight tabular-nums">
                   {stat.value}
                 </span>
                 <span className="text-xs font-medium uppercase tracking-widest text-white/40">
@@ -261,7 +261,7 @@ export default function HomePage() {
       <section className="bg-[#0d0d0d] py-24 px-6">
         <div className="max-w-6xl mx-auto">
           <div className="mb-14 flex flex-col items-start gap-3">
-            <span className="text-xs font-semibold uppercase tracking-[0.35em] text-[#C1272D]">
+            <span className="text-xs font-semibold uppercase tracking-[0.35em] text-[#C12026]">
               The Hardware
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
@@ -276,10 +276,10 @@ export default function HomePage() {
             {rigs.map((rig, i) => (
               <div
                 key={rig.label}
-                className="group relative flex flex-col justify-between bg-[#141414] border border-white/5 hover:border-[#C1272D]/30 rounded-xl p-6 transition-all hover:bg-[#181818]"
+                className="group relative flex flex-col justify-between bg-[#141414] border border-white/5 hover:border-[#C12026]/30 rounded-xl p-6 transition-all hover:bg-[#181818]"
               >
                 <div className="flex items-center justify-between mb-8">
-                  <span className="text-xs font-semibold uppercase tracking-widest text-[#C1272D]">
+                  <span className="text-xs font-semibold uppercase tracking-widest text-[#C12026]">
                     {rig.label}
                   </span>
                   <span className="text-xs text-white/20 font-mono tabular-nums">
@@ -318,7 +318,7 @@ export default function HomePage() {
               Motion platforms are updated on a rolling basis. All rigs run the latest iRacing, Assetto Corsa Competizione, and rFactor 2 builds.
             </p>
             <Link href="/book">
-              <Button className="h-10 px-6 text-xs font-semibold uppercase tracking-wider bg-[#C1272D] hover:bg-[#9b1f24] text-white border-0 rounded-md transition-colors whitespace-nowrap">
+              <Button className="h-10 px-6 text-xs font-semibold uppercase tracking-wider bg-[#C12026] hover:bg-[#9a1a1f] text-white border-0 rounded-md transition-colors whitespace-nowrap">
                 Reserve a Rig
               </Button>
             </Link>
@@ -330,7 +330,7 @@ export default function HomePage() {
       <section className="bg-[#111111] py-24 px-6">
         <div className="max-w-6xl mx-auto">
           <div className="mb-14 flex flex-col items-start gap-3">
-            <span className="text-xs font-semibold uppercase tracking-[0.35em] text-[#C1272D]">
+            <span className="text-xs font-semibold uppercase tracking-[0.35em] text-[#C12026]">
               Membership
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
@@ -347,13 +347,13 @@ export default function HomePage() {
                 key={tier.name}
                 className={`relative flex flex-col rounded-xl border transition-all ${
                   tier.highlight
-                    ? "border-[#C1272D]/50 bg-[#160a0b] apex-glow"
+                    ? "border-[#C12026]/50 bg-[#160a0b] apex-glow"
                     : "border-white/8 bg-[#141414]"
                 }`}
               >
                 {tier.badge && (
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                    <Badge className="bg-[#C1272D] text-white text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full border-0">
+                    <Badge className="bg-[#C12026] text-white text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full border-0">
                       {tier.badge}
                     </Badge>
                   </div>
@@ -384,8 +384,8 @@ export default function HomePage() {
                           className="shrink-0 mt-0.5"
                           aria-hidden="true"
                         >
-                          <circle cx="8" cy="8" r="7" stroke="#C1272D" strokeWidth="1.2"/>
-                          <path d="M5 8l2 2 4-4" stroke="#C1272D" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
+                          <circle cx="8" cy="8" r="7" stroke="#C12026" strokeWidth="1.2"/>
+                          <path d="M5 8l2 2 4-4" stroke="#C12026" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
                         </svg>
                         {f}
                       </li>
@@ -397,7 +397,7 @@ export default function HomePage() {
                       <Button
                         className={`w-full h-10 text-xs font-semibold uppercase tracking-wider rounded-md border-0 transition-colors ${
                           tier.highlight
-                            ? "bg-[#C1272D] hover:bg-[#9b1f24] text-white"
+                            ? "bg-[#C12026] hover:bg-[#9a1a1f] text-white"
                             : "bg-white/8 hover:bg-white/12 text-white"
                         }`}
                       >
@@ -412,7 +412,7 @@ export default function HomePage() {
 
           <p className="mt-8 text-center text-xs text-white/30">
             All memberships are month-to-month. No long-term contracts.{" "}
-            <Link href="/membership" className="text-[#C1272D] hover:underline">
+            <Link href="/membership" className="text-[#C12026] hover:underline">
               Compare full features →
             </Link>
           </p>
@@ -444,7 +444,7 @@ export default function HomePage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 mt-2">
             <Link href="/book">
-              <Button className="h-12 px-8 text-sm font-semibold uppercase tracking-wider bg-white text-[#C1272D] hover:bg-white/90 border-0 rounded-md transition-colors">
+              <Button className="h-12 px-8 text-sm font-semibold uppercase tracking-wider bg-white text-[#C12026] hover:bg-white/90 border-0 rounded-md transition-colors">
                 Book a Session
               </Button>
             </Link>

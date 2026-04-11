@@ -76,7 +76,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <div className="flex items-center gap-3 px-4 py-5 border-b border-white/5">
           <div
             className="flex items-center justify-center w-7 h-7 shrink-0"
-            style={{ backgroundColor: '#C1272D' }}
+            style={{ backgroundColor: '#C12026' }}
           >
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M7 1L13 13H1L7 1Z" fill="white" />
@@ -88,7 +88,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             </div>
             <div
               className="text-[11px] font-bold tracking-widest uppercase leading-none"
-              style={{ color: '#C1272D' }}
+              style={{ color: '#C12026' }}
             >
               ADMIN
             </div>
@@ -115,7 +115,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 )}
                 style={
                   isActive
-                    ? { backgroundColor: '#C1272D1A', color: '#ffffff' }
+                    ? { backgroundColor: '#C120261A', color: '#ffffff' }
                     : undefined
                 }
               >
@@ -124,7 +124,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                     'shrink-0',
                     isActive ? '' : 'opacity-60'
                   )}
-                  style={isActive ? { color: '#C1272D' } : undefined}
+                  style={isActive ? { color: '#C12026' } : undefined}
                 >
                   {item.icon}
                 </span>
@@ -132,7 +132,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 {isActive && (
                   <span
                     className="ml-auto w-1 h-4 rounded-full"
-                    style={{ backgroundColor: '#C1272D' }}
+                    style={{ backgroundColor: '#C12026' }}
                   />
                 )}
               </Link>

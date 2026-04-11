@@ -14,7 +14,7 @@ const TIER_ORDER: Record<MemberTier, number> = {
 }
 
 const TIER_STYLE: Record<MemberTier, { bg: string; color: string }> = {
-  elite: { bg: '#C1272D20', color: '#C1272D' },
+  elite: { bg: '#C1202620', color: '#C12026' },
   pro: { bg: '#1e3a5f', color: '#60a5fa' },
   standard: { bg: '#1f1f1f', color: '#9ca3af' },
   session: { bg: '#111', color: '#6b7280' },
@@ -109,7 +109,7 @@ export default function MembersPage() {
         </div>
         <button
           className="px-4 py-2 text-sm font-semibold text-white rounded transition-colors"
-          style={{ backgroundColor: '#C1272D' }}
+          style={{ backgroundColor: '#C12026' }}
         >
           + Add Member
         </button>
@@ -203,7 +203,7 @@ export default function MembersPage() {
                     <div className="flex items-center gap-2.5">
                       <div
                         className="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0"
-                        style={{ backgroundColor: '#C1272D20', color: '#C1272D' }}
+                        style={{ backgroundColor: '#C1202620', color: '#C12026' }}
                       >
                         {member.name.split(' ').map((n) => n[0]).join('')}
                       </div>
@@ -293,8 +293,8 @@ export default function MembersPage() {
                 onClick={() => setPage(p)}
                 className="w-8 h-8 text-xs rounded border transition-colors"
                 style={{
-                  backgroundColor: p === page ? '#C1272D' : '#0d0d0d',
-                  borderColor: p === page ? '#C1272D' : 'rgba(255,255,255,0.1)',
+                  backgroundColor: p === page ? '#C12026' : '#0d0d0d',
+                  borderColor: p === page ? '#C12026' : 'rgba(255,255,255,0.1)',
                   color: p === page ? 'white' : 'rgba(255,255,255,0.4)',
                 }}
               >

@@ -88,9 +88,9 @@ function StepIndicator({ currentStep }: { currentStep: Step }) {
               <div
                 className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold border-2 transition-all duration-200 ${
                   isComplete
-                    ? 'bg-[#C1272D] border-[#C1272D] text-white'
+                    ? 'bg-[#C12026] border-[#C12026] text-white'
                     : isActive
-                    ? 'bg-transparent border-[#C1272D] text-[#C1272D]'
+                    ? 'bg-transparent border-[#C12026] text-[#C12026]'
                     : 'bg-transparent border-white/20 text-white/30'
                 }`}
               >
@@ -113,7 +113,7 @@ function StepIndicator({ currentStep }: { currentStep: Step }) {
             {idx < STEPS.length - 1 && (
               <div
                 className={`flex-1 h-px mx-3 mb-5 transition-colors duration-200 ${
-                  currentStep > step.number ? 'bg-[#C1272D]/60' : 'bg-white/10'
+                  currentStep > step.number ? 'bg-[#C12026]/60' : 'bg-white/10'
                 }`}
               />
             )}
@@ -164,7 +164,7 @@ function Step1({
                   isPast
                     ? 'border-white/5 text-white/20 cursor-not-allowed'
                     : isSelected
-                    ? 'border-[#C1272D] bg-[#C1272D]/10 text-white'
+                    ? 'border-[#C12026] bg-[#C12026]/10 text-white'
                     : 'border-white/10 hover:border-white/30 text-white/70 hover:text-white'
                 }`}
               >
@@ -194,17 +194,17 @@ function Step1({
                 key={rig.id}
                 disabled={isUnavailable}
                 onClick={() => !isUnavailable && dispatch({ type: 'SELECT_RIG', rig })}
-                className={`group relative text-left rounded-xl border p-4 transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C1272D]/60 ${
+                className={`group relative text-left rounded-xl border p-4 transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C12026]/60 ${
                   isUnavailable
                     ? 'border-white/5 cursor-not-allowed opacity-40'
                     : isSelected
-                    ? 'border-[#C1272D] bg-[#C1272D]/8 ring-1 ring-[#C1272D]/40'
+                    ? 'border-[#C12026] bg-[#C12026]/8 ring-1 ring-[#C12026]/40'
                     : 'border-white/10 hover:border-white/25 bg-[#111111] hover:bg-[#141414]'
                 }`}
               >
                 {/* Selection indicator */}
                 {isSelected && (
-                  <span className="absolute top-3 right-3 w-2 h-2 rounded-full bg-[#C1272D]" />
+                  <span className="absolute top-3 right-3 w-2 h-2 rounded-full bg-[#C12026]" />
                 )}
 
                 {/* Rig name + status */}
@@ -231,7 +231,7 @@ function Step1({
                 <ul className="space-y-1">
                   {rig.features.map((feat) => (
                     <li key={feat} className="flex items-center gap-2 text-xs text-white/50">
-                      <span className={`w-1 h-1 rounded-full shrink-0 ${isUnavailable ? 'bg-white/20' : 'bg-[#C1272D]/70'}`} />
+                      <span className={`w-1 h-1 rounded-full shrink-0 ${isUnavailable ? 'bg-white/20' : 'bg-[#C12026]/70'}`} />
                       {feat}
                     </li>
                   ))}
@@ -247,7 +247,7 @@ function Step1({
         <Button
           disabled={!canProceed}
           onClick={() => dispatch({ type: 'NEXT_STEP' })}
-          className="h-10 px-8 text-sm font-semibold uppercase tracking-wider bg-[#C1272D] hover:bg-[#9b1f24] text-white border-0 disabled:opacity-30"
+          className="h-10 px-8 text-sm font-semibold uppercase tracking-wider bg-[#C12026] hover:bg-[#9a1a1f] text-white border-0 disabled:opacity-30"
         >
           Choose Time Slot
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden className="ml-1.5">
@@ -309,12 +309,12 @@ function Step2({
               onClick={() => dispatch({ type: 'SET_DURATION', duration: d.value })}
               className={`flex-1 sm:flex-none sm:w-32 py-3 px-4 rounded-lg border text-sm font-semibold transition-all duration-150 ${
                 state.duration === d.value
-                  ? 'border-[#C1272D] bg-[#C1272D]/10 text-white'
+                  ? 'border-[#C12026] bg-[#C12026]/10 text-white'
                   : 'border-white/10 text-white/60 hover:border-white/25 hover:text-white'
               }`}
             >
               {d.label}
-              <div className={`text-xs font-normal mt-0.5 ${state.duration === d.value ? 'text-[#C1272D]' : 'text-white/30'}`}>
+              <div className={`text-xs font-normal mt-0.5 ${state.duration === d.value ? 'text-[#C12026]' : 'text-white/30'}`}>
                 ${d.value * RATE_PER_HOUR}
               </div>
             </button>
@@ -344,7 +344,7 @@ function Step2({
                     !blockAvailable
                       ? 'border-white/5 text-white/20 bg-white/2 cursor-not-allowed line-through'
                       : isSelected
-                      ? 'border-[#C1272D] bg-[#C1272D]/15 text-white ring-1 ring-[#C1272D]/40'
+                      ? 'border-[#C12026] bg-[#C12026]/15 text-white ring-1 ring-[#C12026]/40'
                       : 'border-emerald-900/60 bg-emerald-950/40 text-emerald-400 hover:border-emerald-700 hover:bg-emerald-950/60'
                   }`}
                 >
@@ -391,7 +391,7 @@ function Step2({
         <Button
           disabled={!state.selectedSlot}
           onClick={() => dispatch({ type: 'NEXT_STEP' })}
-          className="h-10 px-8 text-sm font-semibold uppercase tracking-wider bg-[#C1272D] hover:bg-[#9b1f24] text-white border-0 disabled:opacity-30"
+          className="h-10 px-8 text-sm font-semibold uppercase tracking-wider bg-[#C12026] hover:bg-[#9a1a1f] text-white border-0 disabled:opacity-30"
         >
           Review Booking
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden className="ml-1.5">
@@ -455,7 +455,7 @@ function Step3({
   }
 
   const fieldClass = (hasError: boolean) =>
-    `w-full h-11 bg-[#111111] border rounded-lg px-4 text-sm text-white placeholder:text-white/25 outline-none transition-colors focus:border-[#C1272D] ${
+    `w-full h-11 bg-[#111111] border rounded-lg px-4 text-sm text-white placeholder:text-white/25 outline-none transition-colors focus:border-[#C12026] ${
       hasError ? 'border-red-500/60' : 'border-white/10 hover:border-white/20'
     }`
 
@@ -589,7 +589,7 @@ function Step3({
           <Button
             type="submit"
             disabled={submitting}
-            className="h-11 px-10 text-sm font-bold uppercase tracking-widest bg-[#C1272D] hover:bg-[#9b1f24] text-white border-0 disabled:opacity-60 transition-all"
+            className="h-11 px-10 text-sm font-bold uppercase tracking-widest bg-[#C12026] hover:bg-[#9a1a1f] text-white border-0 disabled:opacity-60 transition-all"
           >
             {submitting ? (
               <span className="flex items-center gap-2">
@@ -623,9 +623,9 @@ function BookingSuccess({
   return (
     <div className="text-center py-12 max-w-lg mx-auto">
       {/* Check icon */}
-      <div className="w-16 h-16 rounded-full bg-[#C1272D]/15 border border-[#C1272D]/30 flex items-center justify-center mx-auto mb-6">
+      <div className="w-16 h-16 rounded-full bg-[#C12026]/15 border border-[#C12026]/30 flex items-center justify-center mx-auto mb-6">
         <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden>
-          <path d="M5 14l7 7 11-11" stroke="#C1272D" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M5 14l7 7 11-11" stroke="#C12026" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </div>
 
@@ -660,7 +660,7 @@ function BookingSuccess({
 
       <Button
         onClick={onReset}
-        className="h-10 px-8 text-sm font-semibold uppercase tracking-wider bg-[#C1272D] hover:bg-[#9b1f24] text-white border-0"
+        className="h-10 px-8 text-sm font-semibold uppercase tracking-wider bg-[#C12026] hover:bg-[#9a1a1f] text-white border-0"
       >
         Book Another Session
       </Button>

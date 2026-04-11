@@ -5,7 +5,7 @@ const REVENUE_STREAMS = [
     label: 'Session Revenue',
     monthly: 74360,
     description: '8 rigs × 65% util × $55/hr × 260 hrs/month',
-    color: '#C1272D',
+    color: '#C12026',
   },
   {
     label: 'Memberships',
@@ -92,7 +92,7 @@ export default function RevenuePage() {
             <CardContent className="pt-2">
               <div
                 className="text-2xl font-bold"
-                style={{ color: kpi.highlight ? '#C1272D' : 'white' }}
+                style={{ color: kpi.highlight ? '#C12026' : 'white' }}
               >
                 {kpi.value}
               </div>
@@ -139,7 +139,7 @@ export default function RevenuePage() {
 
             <div className="mt-5 pt-4 border-t border-white/5 flex items-center justify-between">
               <span className="text-sm font-semibold text-white">Total Monthly Revenue</span>
-              <span className="text-base font-bold" style={{ color: '#C1272D' }}>
+              <span className="text-base font-bold" style={{ color: '#C12026' }}>
                 {fmt(TOTAL_REVENUE)}
               </span>
             </div>
@@ -221,7 +221,7 @@ export default function RevenuePage() {
                       className="flex-1 transition-all"
                       style={{
                         height: `${revPct}%`,
-                        backgroundColor: isCurrent ? '#C1272D' : '#C1272D50',
+                        backgroundColor: isCurrent ? '#C12026' : '#C1202650',
                         minHeight: '4px',
                       }}
                     />
@@ -247,7 +247,7 @@ export default function RevenuePage() {
 
           <div className="mt-4 pt-4 border-t border-white/5 flex items-center gap-6 text-xs text-white/50">
             <span className="flex items-center gap-1.5">
-              <span className="w-3 h-2 inline-block" style={{ backgroundColor: '#C1272D' }} />
+              <span className="w-3 h-2 inline-block" style={{ backgroundColor: '#C12026' }} />
               Revenue
             </span>
             <span className="flex items-center gap-1.5">
@@ -297,7 +297,7 @@ export default function RevenuePage() {
               <div className="text-xs text-white/30 mt-1">{card.sub}</div>
               <div
                 className="text-xs font-medium mt-2"
-                style={{ color: card.positive ? '#22c55e' : '#C1272D' }}
+                style={{ color: card.positive ? '#22c55e' : '#C12026' }}
               >
                 {card.change}
               </div>
