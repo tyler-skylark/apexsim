@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useMemo } from 'react'
+import { X } from 'lucide-react'
 import { SEED_MEMBERS, Member, MemberTier, TIER_LABELS } from '@/lib/seed-data'
 
 type SortKey = 'name' | 'tier' | 'joinedDate' | 'totalSessions' | 'points' | 'status'
@@ -31,12 +32,31 @@ function SortIcon({ active, dir }: { active: boolean; dir: SortDir }) {
   )
 }
 
+type AddMemberForm = { name: string; email: string; tier: MemberTier }
+const EMPTY_FORM: AddMemberForm = { name: '', email: '', tier: 'standard' }
+
 export default function MembersPage() {
   const [search, setSearch] = useState('')
   const [tierFilter, setTierFilter] = useState<MemberTier | 'all'>('all')
   const [sortKey, setSortKey] = useState<SortKey>('joinedDate')
   const [sortDir, setSortDir] = useState<SortDir>('desc')
   const [page, setPage] = useState(1)
+  const [addOpen, setAddOpen] = useState(false)
+  const [addForm, setAddForm] = useState<AddMemberForm>(EMPTY_FORM)
+  const [addSaved, setAddSaved] = useState(false)
+  const [viewMember, setViewMember] = useState<Member | null>(null)
+
+  function handleAddSubmit(e: React.FormEvent) {
+    e.preventDefault()
+    if (!addForm.name.trim() || !addForm.email.trim()) return
+    // TODO: POST to /api/members when Supabase auth is wired up
+    setAddSaved(true)
+    setTimeout(() => {
+      setAddSaved(false)
+      setAddOpen(false)
+      setAddForm(EMPTY_FORM)
+    }, 2000)
+  }
 
   function handleSort(key: SortKey) {
     if (sortKey === key) {
@@ -101,6 +121,126 @@ export default function MembersPage() {
 
   return (
     <div className="p-6 space-y-5">
+      {/* Add Member Modal */}
+      {addOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70" onClick={() => setAddOpen(false)}>
+          <div
+            className="relative w-full max-w-md rounded-xl border border-white/10 p-6 shadow-2xl"
+            style={{ backgroundColor: '#0d0d0d' }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between mb-5">
+              <h2 className="text-base font-bold text-white">Add Member</h2>
+              <button onClick={() => setAddOpen(false)} className="text-white/40 hover:text-white transition-colors">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <form onSubmit={handleAddSubmit} className="space-y-4">
+              <div>
+                <label className="text-xs text-white/40 uppercase tracking-wider block mb-1.5">Full Name</label>
+                <input
+                  type="text"
+                  required
+                  value={addForm.name}
+                  onChange={(e) => setAddForm((f) => ({ ...f, name: e.target.value }))}
+                  placeholder="First Last"
+                  className="w-full bg-[#111] border border-white/10 rounded px-3 py-2 text-sm text-white placeholder-white/20 focus:outline-none focus:border-[#C12026]/50 transition-colors"
+                />
+              </div>
+              <div>
+                <label className="text-xs text-white/40 uppercase tracking-wider block mb-1.5">Email</label>
+                <input
+                  type="email"
+                  required
+                  value={addForm.email}
+                  onChange={(e) => setAddForm((f) => ({ ...f, email: e.target.value }))}
+                  placeholder="member@example.com"
+                  className="w-full bg-[#111] border border-white/10 rounded px-3 py-2 text-sm text-white placeholder-white/20 focus:outline-none focus:border-[#C12026]/50 transition-colors"
+                />
+              </div>
+              <div>
+                <label className="text-xs text-white/40 uppercase tracking-wider block mb-1.5">Membership Tier</label>
+                <select
+                  value={addForm.tier}
+                  onChange={(e) => setAddForm((f) => ({ ...f, tier: e.target.value as MemberTier }))}
+                  className="w-full bg-[#111] border border-white/10 rounded px-3 py-2 text-sm text-white focus:outline-none focus:border-[#C12026]/50 transition-colors"
+                >
+                  <option value="elite">Elite</option>
+                  <option value="pro">Pro</option>
+                  <option value="standard">Standard</option>
+                  <option value="session">Session</option>
+                </select>
+              </div>
+              <div className="pt-2 flex gap-3">
+                <button
+                  type="submit"
+                  className="flex-1 py-2 rounded text-sm font-semibold text-white transition-colors"
+                  style={{ backgroundColor: addSaved ? '#166534' : '#C12026' }}
+                >
+                  {addSaved ? 'Member Added ✓' : 'Add Member'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setAddOpen(false)}
+                  className="px-4 py-2 rounded text-sm font-medium text-white/50 hover:text-white border border-white/10 transition-colors"
+                >
+                  Cancel
+                </button>
+              </div>
+              {addSaved && (
+                <p className="text-xs text-white/40 text-center">
+                  Member will appear here once Supabase auth is connected.
+                </p>
+              )}
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* View Member Drawer */}
+      {viewMember && (
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/70" onClick={() => setViewMember(null)}>
+          <div
+            className="relative w-full max-w-sm rounded-xl border border-white/10 p-6 shadow-2xl"
+            style={{ backgroundColor: '#0d0d0d' }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between mb-5">
+              <h2 className="text-base font-bold text-white">Member Profile</h2>
+              <button onClick={() => setViewMember(null)} className="text-white/40 hover:text-white transition-colors">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="flex items-center gap-3 mb-5">
+              <div
+                className="w-12 h-12 rounded-full flex items-center justify-center text-sm font-bold shrink-0"
+                style={{ backgroundColor: '#C1202620', color: '#C12026' }}
+              >
+                {viewMember.name.split(' ').map((n) => n[0]).join('')}
+              </div>
+              <div>
+                <p className="text-white font-semibold">{viewMember.name}</p>
+                <p className="text-white/40 text-xs font-mono">@{viewMember.username}</p>
+              </div>
+            </div>
+            <div className="space-y-2.5 text-sm">
+              {[
+                ['Tier', TIER_LABELS[viewMember.tier]],
+                ['Status', viewMember.isMember ? 'Active' : 'Inactive'],
+                ['Joined', new Date(viewMember.joinedDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })],
+                ['Total Sessions', String(viewMember.totalSessions)],
+                ['Points', viewMember.points.toLocaleString()],
+              ].map(([label, value]) => (
+                <div key={label} className="flex items-center justify-between py-2 border-b border-white/5 last:border-0">
+                  <span className="text-white/40">{label}</span>
+                  <span className="text-white font-medium">{value}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
@@ -108,6 +248,7 @@ export default function MembersPage() {
           <p className="text-sm text-white/40 mt-0.5">{SEED_MEMBERS.length} total members</p>
         </div>
         <button
+          onClick={() => setAddOpen(true)}
           className="px-4 py-2 text-sm font-semibold text-white rounded transition-colors"
           style={{ backgroundColor: '#C12026' }}
         >
@@ -250,11 +391,11 @@ export default function MembersPage() {
                   </td>
                   <td className={`${tdClass} text-right`}>
                     <div className="flex items-center justify-end gap-2">
-                      <button className="text-xs text-white/40 hover:text-white transition-colors px-2 py-1 rounded hover:bg-white/5">
+                      <button
+                        onClick={() => setViewMember(member)}
+                        className="text-xs text-white/40 hover:text-white transition-colors px-2 py-1 rounded hover:bg-white/5"
+                      >
                         View
-                      </button>
-                      <button className="text-xs text-white/40 hover:text-white transition-colors px-2 py-1 rounded hover:bg-white/5">
-                        Edit
                       </button>
                     </div>
                   </td>

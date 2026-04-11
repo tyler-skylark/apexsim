@@ -5,6 +5,19 @@ import { useState } from 'react'
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 const DAY_FULL = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 
+function getCurrentWeekLabel(): string {
+  const now = new Date()
+  // Get Monday of current week
+  const day = now.getDay()
+  const diff = (day === 0 ? -6 : 1 - day)
+  const mon = new Date(now)
+  mon.setDate(now.getDate() + diff)
+  const sun = new Date(mon)
+  sun.setDate(mon.getDate() + 6)
+  const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })
+  return `${fmt(mon)} – ${fmt(sun)}, ${sun.getFullYear()}`
+}
+
 // Operating hours: 10am to 8pm (slots = hour start)
 const HOURS = [10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
 
@@ -60,7 +73,7 @@ export default function SchedulePage() {
         <div>
           <h1 className="text-xl font-bold text-white tracking-tight">Schedule</h1>
           <p className="text-sm text-white/40 mt-0.5">
-            Week of April 7–13, 2026 · {overallUtil}% avg utilization
+            Week of {getCurrentWeekLabel()} · {overallUtil}% avg utilization
           </p>
         </div>
         <div className="flex items-center gap-4 text-xs text-white/50">

@@ -1,12 +1,12 @@
 import Link from 'next/link'
 import { formatDistanceToNow } from 'date-fns'
-import { Heart, MessageCircle, Timer, Send } from 'lucide-react'
+import { Heart, MessageCircle, Timer } from 'lucide-react'
 import {
   Avatar,
   AvatarFallback,
   AvatarImage,
 } from '@/components/ui/avatar'
-import { Button } from '@/components/ui/button'
+import { FeedComposer } from '@/components/feed-composer'
 import {
   Card,
   CardContent,
@@ -123,27 +123,7 @@ export default function FeedPage() {
           </div>
 
           {/* Post composer */}
-          <div className="bg-[#111111] border border-[#1f1f1f] rounded-xl p-4 flex flex-col gap-3">
-            <div className="flex items-start gap-3">
-              <div className="w-9 h-9 rounded-full bg-[#C12026]/20 flex items-center justify-center text-[#C12026] text-xs font-bold shrink-0 mt-0.5">
-                JH
-              </div>
-              <textarea
-                placeholder="Share a lap, session, or thought with the community..."
-                className="flex-1 bg-[#1a1a1a] border border-[#242424] rounded-lg px-3 py-2.5 text-sm text-zinc-200 placeholder-zinc-600 resize-none focus:outline-none focus:border-[#C12026]/50 focus:ring-1 focus:ring-[#C12026]/30 transition-colors min-h-[72px]"
-                rows={3}
-              />
-            </div>
-            <div className="flex justify-end">
-              <Button
-                size="sm"
-                className="bg-[#C12026] hover:bg-[#9a1a1f] text-white border-0 flex items-center gap-1.5 text-xs font-semibold px-4"
-              >
-                <Send className="w-3.5 h-3.5" />
-                Post
-              </Button>
-            </div>
-          </div>
+          <FeedComposer />
 
           {/* Feed posts */}
           <div className="flex flex-col gap-4">

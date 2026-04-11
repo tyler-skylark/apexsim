@@ -53,7 +53,9 @@ export default function AdminDashboard() {
       {/* Header */}
       <div>
         <h1 className="text-xl font-bold text-white tracking-tight">Operations Dashboard</h1>
-        <p className="text-sm text-white/40 mt-0.5">Friday, April 11, 2026 — Live View</p>
+        <p className="text-sm text-white/40 mt-0.5">
+          {new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })} — Live View
+        </p>
       </div>
 
       {/* KPI Cards */}
