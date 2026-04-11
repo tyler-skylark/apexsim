@@ -37,7 +37,7 @@ export function MemberNav() {
             const active = pathname === href || pathname.startsWith(href + '/')
             return (
               <Link
-                key={href}
+                key={label}
                 href={href}
                 className={cn(
                   'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors',
@@ -95,7 +95,7 @@ export function MemberNav() {
               const active = pathname === href || pathname.startsWith(href + '/')
               return (
                 <Link
-                  key={href}
+                  key={label}
                   href={href}
                   onClick={() => setMobileOpen(false)}
                   className={cn(
