@@ -1,0 +1,36 @@
+import type { Metadata } from 'next'
+import { Poppins } from 'next/font/google'
+import './globals.css'
+
+const poppins = Poppins({
+  variable: '--font-poppins',
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700'],
+  display: 'swap',
+})
+
+export const metadata: Metadata = {
+  title: 'Apex Sim Lounge | Motorsport Performance Lounge',
+  description:
+    'Professional-grade motion simulators for serious drivers. 8 rigs. Membership-driven. Edmond / North OKC.',
+  keywords: 'sim racing, motorsport, motion simulator, Edmond OKC, racing lounge',
+  openGraph: {
+    title: 'Apex Sim Lounge',
+    description: 'Motorsport Performance Lounge — Edmond / North OKC',
+    siteName: 'Apex Sim Lounge',
+  },
+}
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return (
+    <html lang="en" className={`${poppins.variable} dark`}>
+      <body className="min-h-full flex flex-col antialiased bg-background text-foreground">
+        {children}
+      </body>
+    </html>
+  )
+}
