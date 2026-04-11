@@ -1,7 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import { SEED_MEMBERS } from '@/lib/seed-data'
 
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 const DAY_FULL = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
@@ -22,50 +21,8 @@ interface BookingCell {
   memberName?: string
 }
 
-// Deterministic pseudo-random using day+rig+hour to achieve ~65% utilization
-function generateSchedule(): Record<string, BookingCell> {
-  const cells: Record<string, BookingCell> = {}
-  const memberNames = SEED_MEMBERS.map((m) => m.name)
-
-  // Utilization targets by day
-  const dayUtilization: Record<string, number> = {
-    Mon: 0.55,
-    Tue: 0.60,
-    Wed: 0.65,
-    Thu: 0.65,
-    Fri: 0.75,
-    Sat: 0.80,
-    Sun: 0.70,
-  }
-
-  // Seed table for determinism (day × rig × hour)
-  const seed = (day: number, rig: number, hour: number): number => {
-    const v = (day * 37 + rig * 17 + hour * 7 + day * rig + rig * hour) % 100
-    return v / 100
-  }
-
-  DAYS.forEach((day, dayIdx) => {
-    const util = dayUtilization[day]
-    for (let rig = 1; rig <= 8; rig++) {
-      HOURS.forEach((hour) => {
-        const key = `${day}-${rig}-${hour}`
-        const s = seed(dayIdx, rig, hour)
-
-        if (s < util) {
-          // booked
-          const memberIdx = Math.floor((dayIdx * 13 + rig * 7 + hour * 3) % memberNames.length)
-          cells[key] = { status: 'booked', memberName: memberNames[memberIdx] }
-        } else {
-          cells[key] = { status: 'available' }
-        }
-      })
-    }
-  })
-
-  return cells
-}
-
-const SCHEDULE = generateSchedule()
+// Real bookings come from the database — start with empty schedule
+const SCHEDULE: Record<string, BookingCell> = {}
 
 function getCellKey(day: string, rig: number, hour: number) {
   return `${day}-${rig}-${hour}`
@@ -75,7 +32,6 @@ function getCell(day: string, rig: number, hour: number): BookingCell {
   return SCHEDULE[getCellKey(day, rig, hour)] ?? { status: 'available' }
 }
 
-// Compute utilization stats
 function computeStats(day: string) {
   let booked = 0
   const total = 8 * HOURS.length
@@ -123,7 +79,7 @@ export default function SchedulePage() {
         </div>
       </div>
 
-      {/* Day Selector + Utilization Bar */}
+      {/* Day Selector */}
       <div className="flex items-stretch gap-0 border border-white/10 rounded overflow-hidden w-fit">
         {DAYS.map((day) => {
           const s = computeStats(day)
@@ -287,7 +243,7 @@ export default function SchedulePage() {
           style={{ backgroundColor: '#0d0d0d' }}
         >
           <div className="text-xs text-white/40 uppercase tracking-wider mb-1">Est. Revenue</div>
-          <div className="text-xl font-bold" style={{ color: '#C12026' }}>
+          <div className="text-xl font-bold" style={{ color: stats.booked > 0 ? '#C12026' : 'rgba(255,255,255,0.3)' }}>
             ${(stats.booked * 55).toLocaleString()}
           </div>
           <div className="text-xs text-white/30 mt-0.5">at $55/hr blended</div>
@@ -310,41 +266,47 @@ export default function SchedulePage() {
         <div className="text-xs font-semibold text-white/40 uppercase tracking-wider mb-4">
           Weekly Utilization Overview
         </div>
-        <div className="flex items-end gap-3 h-16">
-          {overallStats.map((s) => {
-            const isActive = s.day === selectedDay
-            return (
-              <div
-                key={s.day}
-                className="flex flex-col items-center gap-1.5 flex-1 cursor-pointer"
-                onClick={() => setSelectedDay(s.day)}
-              >
-                <span
-                  className="text-[10px] font-mono tabular-nums"
-                  style={{ color: isActive ? 'white' : 'rgba(255,255,255,0.3)' }}
+        {overallUtil === 0 ? (
+          <div className="py-6 text-center text-zinc-600 text-sm">
+            No bookings this week — all rigs available.
+          </div>
+        ) : (
+          <div className="flex items-end gap-3 h-16">
+            {overallStats.map((s) => {
+              const isActive = s.day === selectedDay
+              return (
+                <div
+                  key={s.day}
+                  className="flex flex-col items-center gap-1.5 flex-1 cursor-pointer"
+                  onClick={() => setSelectedDay(s.day)}
                 >
-                  {s.pct}%
-                </span>
-                <div className="w-full" style={{ height: '40px', display: 'flex', alignItems: 'flex-end' }}>
-                  <div
-                    className="w-full transition-all"
-                    style={{
-                      height: `${s.pct}%`,
-                      backgroundColor: isActive ? '#C12026' : '#C1202650',
-                      minHeight: '3px',
-                    }}
-                  />
+                  <span
+                    className="text-[10px] font-mono tabular-nums"
+                    style={{ color: isActive ? 'white' : 'rgba(255,255,255,0.3)' }}
+                  >
+                    {s.pct}%
+                  </span>
+                  <div className="w-full" style={{ height: '40px', display: 'flex', alignItems: 'flex-end' }}>
+                    <div
+                      className="w-full transition-all"
+                      style={{
+                        height: `${Math.max(s.pct, 3)}%`,
+                        backgroundColor: isActive ? '#C12026' : '#C1202650',
+                        minHeight: '3px',
+                      }}
+                    />
+                  </div>
+                  <span
+                    className="text-[10px] font-medium"
+                    style={{ color: isActive ? 'white' : 'rgba(255,255,255,0.4)' }}
+                  >
+                    {s.day}
+                  </span>
                 </div>
-                <span
-                  className="text-[10px] font-medium"
-                  style={{ color: isActive ? 'white' : 'rgba(255,255,255,0.4)' }}
-                >
-                  {s.day}
-                </span>
-              </div>
-            )
-          })}
-        </div>
+              )
+            })}
+          </div>
+        )}
         <div className="mt-3 pt-3 border-t border-white/5 flex items-center justify-between text-xs text-white/30">
           <span>Week avg: {overallUtil}%</span>
           <span>

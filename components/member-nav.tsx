@@ -9,8 +9,8 @@ import { cn } from '@/lib/utils'
 const navItems = [
   { label: 'Feed', href: '/members/feed', icon: LayoutDashboard },
   { label: 'Leaderboard', href: '/members/leaderboard', icon: Trophy },
-  { label: 'Book a Rig', href: '/members/book', icon: CalendarCheck },
-  { label: 'My Profile', href: '/members/profile', icon: User },
+  { label: 'Book a Rig', href: '/book', icon: CalendarCheck },
+  { label: 'My Profile', href: '/members/feed', icon: User },
 ]
 
 export function MemberNav() {

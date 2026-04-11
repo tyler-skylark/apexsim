@@ -71,17 +71,17 @@ export default function RevenuePage() {
     <div className="p-6 space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-xl font-bold text-white tracking-tight">Revenue Analytics</h1>
-        <p className="text-sm text-white/40 mt-0.5">Monthly targets and actuals — April 2026</p>
+        <h1 className="text-xl font-bold text-white tracking-tight">Revenue Model</h1>
+        <p className="text-sm text-white/40 mt-0.5">Projected targets — Business plan projections, not actuals</p>
       </div>
 
       {/* Top KPIs */}
       <div className="grid grid-cols-4 gap-4">
         {[
-          { label: 'Monthly Revenue', value: fmt(TOTAL_REVENUE), sub: 'Target achieved', highlight: true },
-          { label: 'Monthly OPEX', value: fmt(TOTAL_OPEX), sub: 'Operating expenses', highlight: false },
-          { label: 'EBITDA', value: fmt(EBITDA), sub: `${EBITDA_MARGIN}% margin`, highlight: true },
-          { label: 'Annual Projection', value: fmtK(ANNUAL_PROJECTION), sub: 'At current run rate', highlight: false },
+          { label: 'Target Monthly Revenue', value: fmt(TOTAL_REVENUE), sub: 'At full utilization', highlight: true },
+          { label: 'Target Monthly OPEX', value: fmt(TOTAL_OPEX), sub: 'Operating expenses', highlight: false },
+          { label: 'Target EBITDA', value: fmt(EBITDA), sub: `${EBITDA_MARGIN}% margin`, highlight: true },
+          { label: 'Annual Run Rate', value: fmtK(ANNUAL_PROJECTION), sub: 'Projected at target', highlight: false },
         ].map((kpi) => (
           <Card key={kpi.label} className="bg-[#0d0d0d] border-white/5 rounded-lg ring-0">
             <CardHeader className="pb-0">
@@ -108,7 +108,7 @@ export default function RevenuePage() {
         <Card className="bg-[#0d0d0d] border-white/5 rounded-lg ring-0">
           <CardHeader>
             <CardTitle className="text-sm font-semibold text-white">Revenue Breakdown</CardTitle>
-            <div className="text-xs text-white/30">{fmt(TOTAL_REVENUE)}/month total</div>
+            <div className="text-xs text-white/30">{fmt(TOTAL_REVENUE)}/month projected</div>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
@@ -150,7 +150,7 @@ export default function RevenuePage() {
         <Card className="bg-[#0d0d0d] border-white/5 rounded-lg ring-0">
           <CardHeader>
             <CardTitle className="text-sm font-semibold text-white">Operating Expenses</CardTitle>
-            <div className="text-xs text-white/30">{fmt(TOTAL_OPEX)}/month total</div>
+            <div className="text-xs text-white/30">{fmt(TOTAL_OPEX)}/month projected</div>
           </CardHeader>
           <CardContent>
             <div className="space-y-3">
@@ -200,8 +200,8 @@ export default function RevenuePage() {
       {/* Historical Revenue vs OPEX */}
       <Card className="bg-[#0d0d0d] border-white/5 rounded-lg ring-0">
         <CardHeader>
-          <CardTitle className="text-sm font-semibold text-white">Revenue vs OPEX — 7-Month Trend</CardTitle>
-          <div className="text-xs text-white/30">October 2025 – April 2026</div>
+          <CardTitle className="text-sm font-semibold text-white">Revenue Model — Target Ramp</CardTitle>
+          <div className="text-xs text-white/30">Projected trajectory — not live actuals</div>
         </CardHeader>
         <CardContent>
           <div className="flex items-end gap-4 h-48">
@@ -267,8 +267,8 @@ export default function RevenuePage() {
           {
             label: 'YTD Revenue',
             value: fmt(YTD_REVENUE),
-            sub: 'Jan – Apr 2026 actuals',
-            change: '+12% vs. prior period',
+            sub: 'Jan – Apr 2026 target',
+            change: 'Projected ramp figure',
             positive: true,
           },
           {

@@ -189,17 +189,20 @@ export default function AdminDashboard() {
               })}
             </div>
             <div className="mt-3 pt-3 border-t border-white/5 grid grid-cols-3 gap-2 text-center">
-              {([['in-use', '6'], ['available', '1'], ['maintenance', '1']] as const).map(([status, count]) => (
-                <div key={status}>
-                  <div
-                    className="text-lg font-bold"
-                    style={{ color: RIG_STATUS_CONFIG[status].dot }}
-                  >
-                    {count}
+              {(['in-use', 'available', 'maintenance'] as const).map((status) => {
+                const count = RIGS.filter((r) => r.status === status).length
+                return (
+                  <div key={status}>
+                    <div
+                      className="text-lg font-bold"
+                      style={{ color: RIG_STATUS_CONFIG[status].dot }}
+                    >
+                      {count}
+                    </div>
+                    <div className="text-[10px] text-white/30 capitalize">{RIG_STATUS_CONFIG[status].label}</div>
                   </div>
-                  <div className="text-[10px] text-white/30 capitalize">{RIG_STATUS_CONFIG[status].label}</div>
-                </div>
-              ))}
+                )
+              })}
             </div>
           </CardContent>
         </Card>
