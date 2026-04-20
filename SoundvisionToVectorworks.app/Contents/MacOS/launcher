@@ -1,0 +1,61 @@
+#!/bin/bash
+#
+# Launcher for SoundvisionToVectorworks.app
+# ------------------------------------------
+# All Python scripts live inside Contents/Resources/ so the app works even when
+# launched through Launch Services (which applies TCC restrictions on user
+# folders like ~/Documents, ~/Desktop, ~/Downloads).
+
+set -e
+
+LAUNCHER_DIR="$(cd "$(dirname "$0")" && pwd)"
+RESOURCES="$(cd "$LAUNCHER_DIR/../Resources" && pwd)"
+GUI="$RESOURCES/gui.py"
+
+if [ ! -f "$GUI" ]; then
+    osascript -e "display dialog \"Bundle is missing gui.py at:\n$GUI\" buttons {\"OK\"} default button 1 with icon stop with title \"Soundvision → Vectorworks\""
+    exit 1
+fi
+
+# Detect real hardware arch (sysctl, not uname — `uname -m` lies under Rosetta).
+if /usr/sbin/sysctl -n hw.optional.arm64 2>/dev/null | grep -q '^1$'; then
+    ARCH="arm64"
+else
+    ARCH="x86_64"
+fi
+
+# Pick a python3 that has the required native deps.
+CANDIDATES=(
+    "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3"
+    "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3"
+    "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3"
+    "/opt/homebrew/bin/python3"
+    "/usr/local/bin/python3"
+    "/usr/bin/python3"
+)
+
+PYTHON=""
+for candidate in "${CANDIDATES[@]}"; do
+    if [ -x "$candidate" ]; then
+        if /usr/bin/arch "-$ARCH" "$candidate" -c \
+            "import tkinter, atomacos, ezdxf, Quartz, AppKit" 2>/dev/null; then
+            PYTHON="$candidate"
+            break
+        fi
+    fi
+done
+
+if [ -z "$PYTHON" ]; then
+    SYS="$(command -v python3 || true)"
+    if [ -n "$SYS" ] && /usr/bin/arch "-$ARCH" "$SYS" -c \
+        "import tkinter, atomacos, ezdxf, Quartz, AppKit" 2>/dev/null; then
+        PYTHON="$SYS"
+    fi
+fi
+
+if [ -z "$PYTHON" ]; then
+    osascript -e "display dialog \"Missing Python dependencies.\n\nInstall them with:\n\npip3 install atomacos ezdxf pyobjc\" buttons {\"OK\"} default button 1 with icon stop with title \"Soundvision → Vectorworks\""
+    exit 1
+fi
+
+exec /usr/bin/arch "-$ARCH" "$PYTHON" "$GUI"

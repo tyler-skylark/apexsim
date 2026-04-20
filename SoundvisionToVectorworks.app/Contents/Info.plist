@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key>
+    <string>SVtoVW</string>
+    <key>CFBundleDisplayName</key>
+    <string>Soundvision to Vectorworks</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.apex.soundvision-to-vectorworks</string>
+    <key>CFBundleVersion</key>
+    <string>1.0</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleExecutable</key>
+    <string>launcher</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>10.14</string>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>LSUIElement</key>
+    <false/>
+    <key>NSAppleEventsUsageDescription</key>
+    <string>This app controls Soundvision via keystrokes to extract room geometry.</string>
+    <key>NSAccessibilityUsageDescription</key>
+    <string>This app uses macOS Accessibility APIs to read room data from Soundvision and drive its UI.</string>
+</dict>
+</plist>
